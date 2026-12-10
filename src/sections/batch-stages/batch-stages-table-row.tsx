@@ -10,6 +10,8 @@ import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
 import MenuItem, { menuItemClasses } from '@mui/material/MenuItem';
 
+import { stageLabel } from 'src/utils/stage-labels';
+
 import { Label } from 'src/components/label';
 import { Iconify } from 'src/components/iconify';
 
@@ -71,7 +73,7 @@ export function BatchStagesTableRow({ row, selected, onSelectRow }: UserTableRow
             {row.initial_pigs}
           </Box>
         </TableCell>
-        <TableCell><Label color={(row.stage_type === 'pre-nursery' ? 'primary' : row.stage_type === 'growing' ? 'secondary' : 'info')}>{row.stage_type}</Label></TableCell>
+        <TableCell><Label color={(row.stage_type === 'pre-nursery' ? 'primary' : row.stage_type === 'growing' ? 'secondary' : 'info')}>{stageLabel(row.stage_type)}</Label></TableCell>
         <TableCell><Label color={(row.status === 'pending' ? 'warning' : row.status === 'in_progress' ? 'primary' : 'success')}>{row.status}</Label></TableCell>
         <TableCell align="right">
           <IconButton onClick={handleOpenPopover}>

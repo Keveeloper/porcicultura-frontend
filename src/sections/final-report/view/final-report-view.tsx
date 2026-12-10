@@ -21,6 +21,8 @@ import {
   CircularProgress,
 } from '@mui/material';
 
+import { stageLabel } from 'src/utils/stage-labels';
+
 import api from 'src/services/axios-instance/api';
 import { DashboardContent } from 'src/layouts/dashboard';
 
@@ -33,17 +35,9 @@ import type { WeightPerStageRow, FeedConsumptionRow, FinalReportResponse } from 
 
 // ----------------------------------------------------------------------
 
-// El backend entrega las etapas en inglés; las mostramos con la nomenclatura del cliente.
-const STAGE_LABELS: Record<string, string> = {
-  'pre-nursery': 'Precebo',
-  growing: 'Levante',
-  finishing: 'Engorde',
-};
-
 // Orden cronológico de las etapas dentro de un lote.
 const STAGE_ORDER = ['pre-nursery', 'growing', 'finishing'];
 
-const stageLabel = (stage: string) => STAGE_LABELS[stage] ?? stage;
 
 const formatDate = (value?: string) => (value ? dayjs(value).format('DD/MM/YYYY') : '—');
 
