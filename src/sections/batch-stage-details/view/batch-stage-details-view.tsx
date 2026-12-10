@@ -20,6 +20,8 @@ import {
   TableContainer, 
 } from '@mui/material';
 
+import { stageLabel } from 'src/utils/stage-labels';
+
 import api from 'src/services/axios-instance/api';
 import { DashboardContent } from 'src/layouts/dashboard';
 
@@ -181,7 +183,7 @@ export function BatchStageDetailsView() {
             <Box>
               <Typography variant="h4">Suministro de alimentación</Typography>
               <Typography variant="body2" color="text.secondary">
-                {batchStageInfo?.batch?.batch_number} • {batchStageInfo?.stage_type?.toUpperCase()}
+                {batchStageInfo?.batch?.batch_number} • {stageLabel(batchStageInfo?.stage_type).toUpperCase()}
               </Typography>
             </Box>            
             {/* Botones de acción */}
