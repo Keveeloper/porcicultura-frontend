@@ -13,14 +13,24 @@ export type NavItem = {
 };
 
 export const navData = [
+  // {
+  //   title: 'Empresa',
+  //   path: '/company',
+  //   icon: icon('ic-blog'),
+  // },
   {
-    title: 'Dashboard',
+    title: 'Tablero',
     path: '/',
     icon: icon('ic-analytics'),
   },
+  // {
+  //   title: 'User',
+  //   path: '/user',
+  //   icon: icon('ic-user'),
+  // },
   {
-    title: 'User',
-    path: '/user',
+    title: 'Lotes',
+    path: '/batches',
     icon: icon('ic-user'),
   },
   {
@@ -38,14 +48,14 @@ export const navData = [
     path: '/blog',
     icon: icon('ic-blog'),
   },
-  {
-    title: 'Sign in',
-    path: '/sign-in',
-    icon: icon('ic-lock'),
-  },
-  {
-    title: 'Not found',
-    path: '/404',
-    icon: icon('ic-disabled'),
-  },
+  // {
+  //   title: 'Sign in',
+  //   path: '/sign-in',
+  //   icon: icon('ic-lock'),
+  // },
+  // {
+  //   title: 'Not found',
+  //   path: '/404',
+  //   icon: icon('ic-disabled'),
+  // },
 ];

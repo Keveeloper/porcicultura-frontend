@@ -13,10 +13,17 @@ import { DashboardLayout } from 'src/layouts/dashboard';
 
 // ----------------------------------------------------------------------
 
+export const CompanyPage = lazy(() => import('src/pages/company'));
 export const DashboardPage = lazy(() => import('src/pages/dashboard'));
 export const BlogPage = lazy(() => import('src/pages/blog'));
 export const UserPage = lazy(() => import('src/pages/user'));
+export const BatchPage = lazy(() => import('src/pages/batches'));
+export const BatchStagesPage = lazy(() => import('src/pages/batch-stages'));
+export const BatchStageDetailsPage = lazy(() => import('src/pages/batch-stage-details'));
+export const BatchStageReportPage = lazy(() => import('src/pages/batch-stage-report'));
+export const FinalReportPage = lazy(() => import('src/pages/final-report'));
 export const SignInPage = lazy(() => import('src/pages/sign-in'));
+export const RegisterPage = lazy(() => import('src/pages/register'));
 export const ProductsPage = lazy(() => import('src/pages/products'));
 export const Page404 = lazy(() => import('src/pages/page-not-found'));
 
@@ -56,6 +63,12 @@ export const routesSection: RouteObject[] = [
       { path: 'user', element: <UserPage /> },
       { path: 'products', element: <ProductsPage /> },
       { path: 'blog', element: <BlogPage /> },
+      { path: 'company', element: <CompanyPage /> },
+      { path: 'batches', element: <BatchPage /> },
+      { path: 'batches/:batchId/batch-stages', element: <BatchStagesPage /> },
+      { path: 'batches/:batchId/batch-stages/final-report', element: <FinalReportPage /> },
+      { path: 'batches/:batchId/batch-stages/:batchStageId', element: <BatchStageDetailsPage /> },
+      { path: 'batches/:batchId/batch-stages/:batchStageId/report', element: <BatchStageReportPage /> },
     ],
   },
   {
@@ -63,6 +76,14 @@ export const routesSection: RouteObject[] = [
     element: (
       <AuthLayout>
         <SignInPage />
+      </AuthLayout>
+    ),
+  },
+  {
+    path: 'register',
+    element: (
+      <AuthLayout>
+        <RegisterPage />
       </AuthLayout>
     ),
   },
